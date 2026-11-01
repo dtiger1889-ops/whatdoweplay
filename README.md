@@ -8,6 +8,14 @@ A Steam companion for the two questions that actually come up: **"would I play t
 
 Formerly `game-sale-scout`; the old URL redirects.
 
+## Start here
+
+This repo combines PowerShell tools, agent skills and a browser picker. For a personal recommendation, start with `steam/Build-SteamPortfolio.ps1` and `taste-profile/SKILL.md`. You need PowerShell, a Steam Web API key, your SteamID64 and accessible Game Details. The script writes your library files locally; keep the key and generated library private.
+
+Ask your agent: "Read taste-profile/SKILL.md and the Steam script's requirements. Help me prepare a private playtime export, then assess one game against it. Do not schedule alerts or send notifications." Keep the skill folder and its references together if you install it in a skills-capable agent. Other agents need local file access and equivalent research tools; support is not automatic.
+
+For a group, follow Friends night below. The picker itself needs no AI once built. Run the Steam export from `friends/` using `..\steam\Build-SteamPortfolio.ps1`; run the remaining friend scripts from `friends/` too. The result is `ready-check.html`, where selecting the people present filters to their shared games.
+
 ## What is in the box
 
 | Piece | What it does |
@@ -20,7 +28,7 @@ Formerly `game-sale-scout`; the old URL redirects.
 
 ## Friends night, end to end
 
-1. **Your own library** (once): `.\steam\Build-SteamPortfolio.ps1 -ApiKey <key> -SteamId64 <yours>` in `friends/` (or copy the resulting `owned_games.json` there).
+1. **Your own library** (once): `..\steam\Build-SteamPortfolio.ps1 -ApiKey <key> -SteamId64 <yours>` in `friends/` (or copy the resulting `owned_games.json` there).
 2. **Roster**: `friends/roster.json`, a JSON array of `{ "persona": "<display name>", "steamid": "<their SteamID64>", "clipping": "<optional markdown export filename>" }`. The file is gitignored: it names real people.
 3. **Their libraries**: `.\Get-FriendLibraries.ps1 -ApiKey <key>` writes `friends_games.json`. A friend whose *Game Details* privacy is not Public returns 0 games; if you saved their public games page as markdown into `friends/clippings/`, the script falls back to that automatically.
 4. **Shared multiplayer set**: `.\Get-SharedMultiplayer.ps1 -Me "<your display name>"` writes `shared_multiplayer.csv`: every game you and at least one friend own that carries an online-multiplayer category, with hours per person. About five minutes per 200 shared games.
@@ -67,6 +75,10 @@ The Web API key is used at run time and never written anywhere; revoke it at htt
 ## Companion pieces
 
 Once the picker settles what to play, [Hintforge](https://github.com/hintforge/builder) is the spoiler-controlled companion for actually playing it — a guide framework that tracks your progress and answers in-game questions on your terms, without spoiling what's ahead.
+
+## Help
+
+For setup questions or errors, [open an issue](https://github.com/dtiger1889-ops/whatdoweplay/issues) with the relevant versions and a redacted error description.
 
 ## License
 
