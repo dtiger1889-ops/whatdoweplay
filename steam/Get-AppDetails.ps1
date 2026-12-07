@@ -41,6 +41,7 @@ $items = if ($OwnedJson) { $raw.response.games } else { $raw }
 "Fetching {0} appids..." -f $items.Count
 
 $out = @()
+$failed = @()
 $n = 0
 foreach ($it in $items) {
   $id = $it.appid
@@ -80,9 +81,13 @@ foreach ($it in $items) {
       Start-Sleep -Seconds 20   # rate-limited: back off hard, then retry
     }
   }
+  if (-not $ok) { $failed += $id }
   if ($n % 25 -eq 0) { "  ...$n / $($items.Count)" }
   Start-Sleep -Milliseconds $SleepMs
 }
+
+# A partial table would silently drop games; write neither output file.
+if ($failed.Count) { throw "store details failed after retries for appid(s): $($failed -join ', ')" }
 
 $out | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 (Join-Path $OutDir "$OutStem.json")
 $out | Export-Csv -NoTypeInformation -Encoding utf8 (Join-Path $OutDir "$OutStem.csv")

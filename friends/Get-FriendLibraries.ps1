@@ -52,7 +52,7 @@ function Parse-ClippingFile {
   param([string]$Path)
   $games = @()
   if (-not $Path -or -not (Test-Path $Path)) {
-    "  WARNING: clipping not found: $Path"
+    Write-Warning "clipping not found: $Path"
     return $games
   }
   $text = Get-Content $Path -Raw
@@ -108,13 +108,13 @@ foreach ($f in $roster) {
     Start-Sleep -Milliseconds $SleepMs
   }
 
-  "{0}: {1} games (source: {2})" -f $f.persona, $games.Count, $source
+  "{0}: {1} games (source: {2})" -f $f.persona, @($games).Count, $source
   $results += [pscustomobject]@{
     persona = $f.persona
     steamid = $f.steamid
     fetched = $fetched
     source  = $source
-    games   = $games
+    games   = @($games)
   }
 }
 

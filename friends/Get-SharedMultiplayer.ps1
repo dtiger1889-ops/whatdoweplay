@@ -36,6 +36,9 @@ param(
   [switch]$SkipAppDetails
 )
 
+# a missing or malformed input must stop before any output is written
+$ErrorActionPreference = 'Stop'
+
 $mpCats = @('Multi-player', 'Co-op', 'Online Co-op', 'PvP', 'Online PvP', 'MMO', 'Cross-Platform Multiplayer')
 
 $owned = (Get-Content $OwnedFile -Raw | ConvertFrom-Json).response.games
